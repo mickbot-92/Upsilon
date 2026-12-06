@@ -19,7 +19,7 @@ on:
         default: 'yes'
 jobs:
   fxcg:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@main
         with:
@@ -83,7 +83,7 @@ jobs:
           path: output/release/simulator/fxcg/epsilon.g3a
   nintendo_3ds:
     if: github.event.inputs.trigger3DS == 'yes' || github.event.inputs.trigger3DS == ''
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     container: devkitpro/devkitarm:latest
     steps:
       - uses: actions/checkout@main
@@ -141,9 +141,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-      - run: wget -nv https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
-      - run: unzip -q android-ndk-r27d-linux.zip
-      - run: make -j2 PLATFORM=simulator TARGET=android NDK_PATH=./android-ndk-r27d
+      - run: wget -nv https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+      - run: unzip -q android-ndk-r30-linux.zip
+      - run: make -j2 PLATFORM=simulator TARGET=android NDK_PATH=./android-ndk-r30-linux
       - if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon' }}
         uses: actions/checkout@main
         with:
@@ -168,7 +168,7 @@ jobs:
           name: epsilon-android.apk
           path: output/release/simulator/android/epsilon.apk
   n0100:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -240,7 +240,7 @@ jobs:
           git commit -m "Update from CI"
           git push
   n0110:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -286,7 +286,7 @@ jobs:
           git commit -m "Update from CI"
           git push
   n0110-bootloader:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -332,7 +332,7 @@ jobs:
           git commit -m "Update from CI"
           git push
   n0115-bootloader:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -398,16 +398,16 @@ jobs:
       - run: make -j2 PLATFORM=simulator
       - run: make -j2 PLATFORM=simulator test.exe
       - run: cmd /c output\release\simulator\windows\test.exe --headless
-      - if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon' }}
+      - #if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon' }}
         uses: actions/checkout@main
         with:
           repository: Yaya-Cout/Upsilon-binfiles
           ref: 'main'
-          token:  ${{ secrets.PAT_UPSILON_BINFILES }}
+          #token:  ${{ secrets.PAT_UPSILON_BINFILES }}
           path: 'binfiles'
       # TODO: Handle git conflicts using rebase
       - name: Upload binary files to website
-        if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon'}}
+        #if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon'}}
         run: |
           cp -r output/release/simulator/windows/epsilon.exe binfiles/binaries/dev/simulator
           cd binfiles
@@ -416,18 +416,18 @@ jobs:
           git config --global user.name "GitHub Upsilon CI"
           git pull
           git commit -m "Update from CI"
-          git push
+          #git push
       - uses: actions/upload-artifact@main
         with:
           name: epsilon-windows.exe
           path: output/release/simulator/windows/epsilon.exe
   web:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Setup emsdk
         uses: emscripten-core/setup-emsdk@main
         with:
-          version: 4.0.22 # TODO: Fix for latest releases of Emscripten
+          version: 4.0.22 # TODO: Fix for latest releases of Emscripten
       - uses: actions/checkout@main
         with:
           submodules: 'recursive'
@@ -462,7 +462,7 @@ jobs:
           name: epsilon-web.zip
           path: output/release/simulator/web/epsilon.zip
   linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -535,7 +535,7 @@ jobs:
           git push
   ios:
     if: github.event.inputs.triggerIos == 'yes' || github.event.inputs.triggerIos == ''
-    runs-on: macos-14 # TODO: Fix for macos-latest runners
+    runs-on: macos-latest # TODO: Fix for macos-latest runners
     steps:
       - run: |
           brew install imagemagick
