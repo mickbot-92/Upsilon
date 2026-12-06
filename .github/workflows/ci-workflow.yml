@@ -141,9 +141,10 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-      - run: wget -nv https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
-      - run: unzip -q android-ndk-r27d-linux.zip
-      - run: make -j2 PLATFORM=simulator TARGET=android NDK_PATH=./android-ndk-r27d-linux
+      - run: wget -nv https://dl.google.com/android/repository/android-ndk-r31-beta1-linux.zip
+      - run: unzip -q android-ndk-r31-beta1-linux.zip
+      - run: 
+      - run: make -j2 PLATFORM=simulator TARGET=android NDK_PATH=./android-ndk-r31-beta1-linux
       - if: ${{ github.event_name == 'push' && github.ref_name == 'upsilon-dev' && github.repository == 'UpsilonNumworks/Upsilon' }}
         uses: actions/checkout@main
         with:
@@ -416,7 +417,7 @@ jobs:
           git config --global user.name "GitHub Upsilon CI"
           git pull
           git commit -m "Update from CI"
-          #git push
+          git push
       - uses: actions/upload-artifact@main
         with:
           name: epsilon-windows.exe
@@ -462,7 +463,7 @@ jobs:
           name: epsilon-web.zip
           path: output/release/simulator/web/epsilon.zip
   linux:
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-24.04-arm
     steps:
       - run: |
           sudo apt-get update
@@ -535,7 +536,7 @@ jobs:
           git push
   ios:
     if: github.event.inputs.triggerIos == 'yes' || github.event.inputs.triggerIos == ''
-    runs-on: macos-latest # TODO: Fix for macos-latest runners
+    runs-on: macos-15 # TODO: Fix for macos-latest runners
     steps:
       - run: |
           brew install imagemagick
